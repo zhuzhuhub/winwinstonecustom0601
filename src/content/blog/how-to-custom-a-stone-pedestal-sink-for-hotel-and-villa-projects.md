@@ -8,7 +8,11 @@ updatedDate: "2026-07-03"
 
 category: "Stone Sinks"
 
+topic: "Sourcing & Buying Guides"
+
 featuredImage: "/images/blog/hero/custom-stone-pedestal-sink-project-guide.jpg"
+
+featured: false
 
 tags:
   - custom stone pedestal sink

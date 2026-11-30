@@ -21,26 +21,113 @@ const sortedPosts = [...posts].sort((a, b) => {
   );
 });
 
-/* Featured：前 3 篇 */
-const featuredPosts = sortedPosts.slice(0, 3);
+/* 五大知识主题 */
+const knowledgeCategories = [
+  {
+    id: "materials",
+    label: "Stone Materials",
+    description:
+      "Explore marble, travertine, limestone, onyx, stone characteristics and material selection.",
+    title: "Understand Natural Stone",
+    imageAlt: "Natural stone materials and marble textures"
+  },
+  {
+    id: "products",
+    label: "Products & Applications",
+    description:
+      "Discover custom stone sinks, bathtubs, tables and furniture applications.",
+    title: "Explore Stone Products",
+    imageAlt: "Custom natural stone furniture and bathroom products"
+  },
+  {
+    id: "craftsmanship",
+    label: "Craftsmanship & Manufacturing",
+    description:
+      "Learn about stone fabrication, custom processing, surface finishing and quality control.",
+    title: "Discover Stone Craftsmanship",
+    imageAlt: "Natural stone craftsmanship and manufacturing"
+  },
+  {
+    id: "care",
+    label: "Stone Care & Surface Finishes",
+    description:
+      "Learn how to clean, protect and maintain natural stone, and compare different surface finishes.",
+    title: "Care for Natural Stone",
+    imageAlt: "Natural stone surface finishes and care"
+  },
+  {
+    id: "sourcing",
+    label: "Sourcing & Buying Guides",
+    description:
+      "Understand custom orders, supplier selection, OEM and ODM, packaging and international shipping.",
+    title: "Make Better Sourcing Decisions",
+    imageAlt: "Custom stone furniture sourcing and project planning"
+  }
+];
 
-/* 全部文章 */
-const allPosts = sortedPosts;
+/* 将 MD 中的 topic 映射为首页分类 ID */
+const topicToId = {
+  "Stone Materials": "materials",
+  "Products & Applications": "products",
+  "Craftsmanship & Manufacturing": "craftsmanship",
+  "Stone Care & Surface Finishes": "care",
+  "Sourcing & Buying Guides": "sourcing"
+};
 
-/* Schema */
+/* 直接读取 MD 的 topic，不再通过标题关键词判断 */
+function getKnowledgeCategory(post) {
+  return topicToId[post.data.topic] ?? "sourcing";
+}
+
+/* 为文章添加知识分类 */
+const categorizedPosts = sortedPosts.map((post) => ({
+  post,
+  knowledgeCategory: getKnowledgeCategory(post)
+}));
+
+/* 人工精选：由 MD 中 featured: true 控制 */
+const featuredPosts = sortedPosts
+  .filter((post) => post.data.featured === true)
+  .slice(0, 3);
+
+/* 最新文章排除精选文章，避免重复展示 */
+const featuredIds = new Set(
+  featuredPosts.map((post) => post.id)
+);
+
+const latestPosts = sortedPosts.filter(
+  (post) => !featuredIds.has(post.id)
+);
+
+/* 分类文章数量与代表图片 */
+const categoryData = knowledgeCategories.map((category) => {
+  const categoryPosts = categorizedPosts.filter(
+    (item) => item.knowledgeCategory === category.id
+  );
+
+  return {
+    ...category,
+    count: categoryPosts.length,
+    image: categoryPosts[0]?.post.data.featuredImage ?? ""
+  };
+});
+
+/* Collection Schema：保留全部文章 */
 const collectionSchema = buildCollectionSchema({
-  name: "Win-Win Stone Blog",
+  name: "Win-Win Stone Natural Stone Knowledge & Design Journal",
   description:
-    "Stone furniture articles, material guides, custom manufacturing insights, and natural stone project knowledge.",
+    "Natural stone material guides, custom stone furniture advice, manufacturing insights, stone care and project sourcing resources from Win-Win Stone.",
   url: `${siteUrl}/blog/`
 });
 
+/* Article List Schema：保留全部文章 */
 const itemListSchema = buildItemListSchema({
   category: "blog",
   items: sortedPosts,
   baseUrl: siteUrl
 });
 
+/* 日期格式 */
 function formatDate(date) {
   return new Date(date).toLocaleDateString("en-US", {
     year: "numeric",
@@ -48,11 +135,16 @@ function formatDate(date) {
     day: "numeric"
   });
 }
+
+/* 直接显示 MD 中定义的知识主题 */
+function getCategoryLabel(post) {
+  return post.data.topic;
+}
 ---
 
 <BaseLayout
-  title="Stone Furniture Blog | Win-Win Stone"
-  description="Stone furniture articles, material guides, custom manufacturing insights, and natural stone design knowledge from Win-Win Stone."
+  title="Natural Stone Guides & Custom Stone Insights | Win-Win Stone"
+  description="Explore natural stone materials, marble and travertine comparisons, custom stone products, surface care and OEM/ODM sourcing guides."
   url={`${siteUrl}/blog/`}
 >
 
@@ -60,28 +152,26 @@ function formatDate(date) {
 
     <!-- Breadcrumb -->
     <div class="container">
-      <nav class="breadcrumb">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
         <span>Blog</span>
       </nav>
     </div>
 
-    <!-- Hero -->
+    <!-- 01. Editorial Hero -->
     <section class="blog-hero-v3">
       <div class="container blog-hero-inner">
+
         <div class="blog-hero-content">
           <span class="eyebrow">STONE KNOWLEDGE CENTER</span>
 
           <h1>
-            Stone Knowledge, Material Guides
-            & Project Insights
+            Natural Stone Guides for Custom Products & Projects
           </h1>
 
           <p>
-            Expert resources covering custom stone sinks, bathtubs,
-            tables, fireplace surrounds and architectural stonework —
-            built for wholesalers, designers, contractors and hotel projects.
+            Explore marble, travertine, limestone and onyx through practical material guides, custom stone product insights, fabrication knowledge and sourcing advice. Discover useful information for interior designers, furniture brands, wholesalers and residential and hospitality projects.
           </p>
 
           <div class="hero-actions">
@@ -100,89 +190,202 @@ function formatDate(date) {
             <h3>What You'll Find Here</h3>
 
             <ul>
-              <li>Stone material comparison guides</li>
-              <li>Custom sink & bathtub buying advice</li>
-              <li>Hotel / villa project recommendations</li>
-              <li>OEM manufacturing and sourcing insights</li>
+              <li>Natural stone material guides</li>
+              <li>Custom stone product advice</li>
+              <li>Craftsmanship and manufacturing insights</li>
+              <li>Stone care and surface finish guidance</li>
+              <li>Hotel and villa project sourcing advice</li>
             </ul>
           </div>
         </div>
+
       </div>
     </section>
 
     <div class="container">
 
-      <!-- Featured Guides -->
-      <section class="featured-guides-v3" id="featured-guides">
+      <!-- 02. Featured Guides -->
+      {featuredPosts.length > 0 && (
+        <section class="featured-guides-v3" id="featured-guides">
+
+          <div class="section-heading">
+            <h2>Featured Guides</h2>
+            <p>
+              Explore our selected natural stone buying guides, material comparisons and custom product resources. Learn how to select suitable stone materials, plan bespoke products and make informed sourcing decisions for your projects.
+            </p>
+          </div>
+
+          <div class="featured-guides-grid">
+
+            {featuredPosts.map((post, index) => (
+              <article
+                class={`featured-guide-card ${index === 0 ? "featured-main" : ""}`}
+              >
+                <a href={`/blog/${post.id}/`}>
+
+                  <div class="featured-guide-image">
+                    <img
+                      src={post.data.featuredImage}
+                      alt={post.data.title}
+                      loading={index === 0 ? "eager" : "lazy"}
+                    />
+                  </div>
+
+                  <div class="featured-guide-content">
+
+                    <span class="post-category">
+                      {getCategoryLabel(post)}
+                    </span>
+
+                    {index === 0 && (
+                      <span class="featured-label">
+                        Editor's Pick
+                      </span>
+                    )}
+
+                    <h3>{post.data.title}</h3>
+
+                    <p>{post.data.description}</p>
+
+                    <span class="read-more">
+                      Read Guide →
+                    </span>
+
+                  </div>
+                </a>
+              </article>
+            ))}
+
+          </div>
+        </section>
+      )}
+
+      <!-- 03. Explore Stone Knowledge -->
+      <section class="knowledge-explorer" id="knowledge-categories">
+
         <div class="section-heading">
-          <h2>Featured Guides</h2>
+
+          <h2>Explore Stone Knowledge</h2>
+
           <p>
-            Start with our most practical stone buying and project planning articles.
+            Browse practical knowledge about natural stone materials,
+            custom products, craftsmanship, surface care and project sourcing.
           </p>
         </div>
 
-        <div class="featured-guides-grid">
-          {featuredPosts.map((post, index) => (
-            <article class={`featured-guide-card ${index === 0 ? "featured-main" : ""}`}>
-              <a href={`/blog/${post.id}/`}>
-                <div class="featured-guide-image">
+        <div class="knowledge-category-grid">
+
+          {categoryData.map((category) => (
+            <button
+              type="button"
+              class="knowledge-category-card"
+              data-blog-filter={category.id}
+              disabled={category.count === 0}
+              aria-label={`Filter articles: ${category.label}`}
+            >
+
+              <div class="knowledge-category-image">
+
+                {category.image ? (
                   <img
-                    src={post.data.featuredImage}
-                    alt={post.data.title}
-                    loading={index === 0 ? "eager" : "lazy"}
+                    src={category.image}
+                    alt={category.imageAlt}
+                    loading="lazy"
                   />
-                </div>
+                ) : (
+                  <div class="knowledge-image-placeholder">
+                    <span>WIN WIN STONE</span>
+                  </div>
+                )}
 
-                <div class="featured-guide-content">
-                  <span class="post-category">
-                    {post.data.category}
-                  </span>
+              </div>
 
-                  {index === 0 && (
-                    <span class="featured-label">
-                      Editor's Pick
-                    </span>
-                  )}
+              <div class="knowledge-category-content">
 
-                  <h3>{post.data.title}</h3>
+                <span class="knowledge-category-count">
+                  {category.count > 0
+                    ? `${category.count} ARTICLES`
+                    : "COMING SOON"}
+                </span>
 
-                  <p>{post.data.description}</p>
+                <h3>{category.label}</h3>
 
-                  <span class="read-more">
-                    Read Guide →
-                  </span>
-                </div>
-              </a>
-            </article>
+                <p>{category.description}</p>
+
+                <span class="knowledge-category-link">
+                  {category.count > 0
+                    ? "Explore Articles →"
+                    : "New guides coming soon"}
+                </span>
+
+              </div>
+
+            </button>
           ))}
+
         </div>
       </section>
 
-      <!-- Topic Filter Bar -->
-      <section class="blog-filter-bar" aria-label="Blog categories">
-        <div class="filter-scroll">
-          <a href="/blog/" class="filter-pill is-active">All Articles</a>
-          <a href="/stone-sinks/" class="filter-pill">Stone Sinks</a>
-          <a href="/stone-bathtubs/" class="filter-pill">Stone Bathtubs</a>
-          <a href="/stone-tables/" class="filter-pill">Stone Tables</a>
-          <a href="/custom-stone-furniture/" class="filter-pill">Custom Stone Furniture</a>
-        </div>
-      </section>
+      <!-- 04. Latest Articles -->
+      <section
+        class="all-articles-v3"
+        id="latest-articles"
+      >
 
-      <!-- Latest Articles -->
-      <section class="all-articles-v3">
         <div class="section-heading">
           <h2>Latest Articles</h2>
+
           <p>
-            Explore our latest articles on stone sinks, stone furniture,
-            custom manufacturing and natural stone applications.
+            Read our latest articles on marble and travertine, custom stone sinks and furniture, natural stone care, fabrication techniques and sourcing considerations for residential and hospitality projects.
           </p>
         </div>
 
-        <div class="post-grid-v3">
-          {allPosts.map((post) => (
-            <article class="post-card-v3">
-              <a href={`/blog/${post.id}/`} class="post-card-link">
+        <div class="blog-filter-bar" aria-label="Filter articles">
+
+          <div class="filter-scroll">
+
+            <button
+              type="button"
+              class="filter-pill is-active"
+              data-blog-filter="all"
+              aria-pressed="true"
+            >
+              All Articles
+            </button>
+
+            {knowledgeCategories.map((category) => (
+              <button
+                type="button"
+                class="filter-pill"
+                data-blog-filter={category.id}
+                aria-pressed="false"
+                disabled={
+                  categoryData.find(
+                    (item) => item.id === category.id
+                  )?.count === 0
+                }
+              >
+                {category.label}
+              </button>
+            ))}
+
+          </div>
+        </div>
+
+        <div class="post-grid-v3" data-blog-grid>
+
+          {latestPosts.map((post) => (
+            <article
+              class="post-card-v3"
+              data-blog-card
+              data-category={getKnowledgeCategory(post)}
+            >
+
+              <a
+                href={`/blog/${post.id}/`}
+                class="post-card-link"
+              >
+
                 <div class="post-card-image">
                   <img
                     src={post.data.featuredImage}
@@ -192,9 +395,11 @@ function formatDate(date) {
                 </div>
 
                 <div class="post-card-content">
+
                   <div class="post-meta">
+
                     <span class="post-category">
-                      {post.data.category}
+                      {getCategoryLabel(post)}
                     </span>
 
                     <span class="meta-dot" aria-hidden="true"></span>
@@ -202,6 +407,7 @@ function formatDate(date) {
                     <span class="post-date">
                       {formatDate(post.data.publishDate)}
                     </span>
+
                   </div>
 
                   <h3>{post.data.title}</h3>
@@ -211,62 +417,162 @@ function formatDate(date) {
                   <span class="read-more">
                     Read Guide →
                   </span>
+
                 </div>
+
               </a>
+
             </article>
           ))}
+
         </div>
+
+        <p
+          class="blog-filter-empty"
+          data-blog-empty
+          hidden
+        >
+          No articles found in this category yet.
+        </p>
+
       </section>
 
-      <!-- Product Category Links -->
-      <section class="blog-category-links">
-        <div class="section-heading">
-          <h2>Browse by Product Category</h2>
+      <!-- 05. From Material to Craftsmanship -->
+      <section class="material-craft-section">
+
+        <div class="material-craft-heading">
+
+          <h2>From Stone Selection to Custom Product Development</h2>
+
           <p>
-            Explore our main stone product collections and related project solutions.
+            Discover how natural stone selection, custom fabrication, surface finishing and production coordination come together to create bespoke stone products for residential, hospitality and commercial projects.
+          </p>
+        </div>
+
+        <div class="material-craft-grid">
+
+          <article class="material-craft-card">
+            <div class="material-craft-number">01</div>
+
+            <div class="material-craft-content">
+              <h3>	Natural Stone Selection</h3>
+
+              <p>
+                Explore marble, travertine, limestone and onyx,
+                and understand how material characteristics influence
+                the final product.
+              </p>
+
+              <a href="/materials/">
+                Explore Materials →
+              </a>
+            </div>
+          </article>
+
+          <article class="material-craft-card">
+            <div class="material-craft-number">02</div>
+
+            <div class="material-craft-content">
+              <h3>Custom Stone Fabrication</h3>
+
+              <p>
+                Learn about stone processing, detailed finishing,
+                custom dimensions and the coordination of specialized
+                manufacturing resources.
+              </p>
+
+              <a href="/factory/">
+                Discover Our Production Resources →
+              </a>
+            </div>
+          </article>
+
+          <article class="material-craft-card">
+            <div class="material-craft-number">03</div>
+
+            <div class="material-craft-content">
+              <h3>	Stone Project Coordination</h3>
+
+              <p>
+                Understand how custom requirements, drawings,
+                material selection, packaging and delivery are
+                coordinated for stone projects.
+              </p>
+
+              <a href="/oem-odm/">
+                Explore OEM & ODM →
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- 06. Explore Our Stone Collections -->
+      <section class="blog-category-links">
+
+        <div class="section-heading">
+          <h2>Explore Our Stone Collections</h2>
+
+          <p>
+           Explore our custom natural stone collections, including marble and travertine sinks, stone bathtubs, dining and coffee tables, fireplace surrounds and bespoke stone furniture for residential, hospitality and commercial projects.
           </p>
         </div>
 
         <div class="category-link-grid">
+
           <a href="/stone-sinks/" class="category-link-card">
             <h3>Stone Sinks</h3>
-            <p>Pedestal sinks, vessel sinks and custom bathroom basins.</p>
+            <p>
+              Pedestal sinks, vessel sinks and custom bathroom basins.
+            </p>
           </a>
 
           <a href="/stone-tables/" class="category-link-card">
             <h3>Stone Tables</h3>
-            <p>Coffee tables, dining tables and side tables in natural stone.</p>
+            <p>
+              Coffee tables, dining tables and side tables in natural stone.
+            </p>
           </a>
 
           <a href="/stone-bathtubs/" class="category-link-card">
             <h3>Stone Bathtubs</h3>
-            <p>Luxury freestanding stone bathtubs for villas and hotels.</p>
+            <p>
+              Luxury freestanding stone bathtubs for villas and hotels.
+            </p>
           </a>
 
           <a href="/stone-fireplace-surrounds/" class="category-link-card">
             <h3>Stone Fireplace Surrounds</h3>
-            <p>Custom marble mantels and fireplace surrounds for interior projects.</p>
+            <p>
+              Custom marble mantels and fireplace surrounds for interior projects.
+            </p>
           </a>
 
           <a href="/custom-stone-furniture/" class="category-link-card">
             <h3>Custom Stone Furniture</h3>
-            <p>OEM / ODM custom furniture and architectural stone solutions.</p>
+            <p>
+              OEM / ODM custom furniture and architectural stone solutions.
+            </p>
           </a>
+
         </div>
       </section>
 
-      <!-- CTA -->
+      <!-- 07. Project Inquiry CTA -->
       <section class="blog-cta-v3">
+
         <h2>
-          Planning A Custom Stone Sink, Bathtub Or Furniture Project?
+          Developing a Custom Natural Stone Product or Project?
         </h2>
 
         <p>
-          Send us your drawings, dimensions, material references or project requirements.
-          We support OEM / ODM manufacturing, hotel and villa projects, and wholesale stone product sourcing.
+          Share your drawings, dimensions, material preferences or project requirements with our team. We coordinate natural stone sourcing, custom fabrication through specialized production partners, OEM/ODM development and export logistics for residential, hospitality and commercial projects.
         </p>
 
         <div class="cta-actions">
+
           <a href="/contact/" class="cta-button">
             Send Your Project Details
           </a>
@@ -274,19 +580,73 @@ function formatDate(date) {
           <a href="/stone-sinks/" class="cta-secondary">
             Explore Stone Collections
           </a>
+
         </div>
       </section>
 
     </div>
   </section>
 
+  <!-- Article Filtering -->
+  <script>
+    const filterButtons = document.querySelectorAll("[data-blog-filter]");
+    const articleCards = document.querySelectorAll("[data-blog-card]");
+    const emptyMessage = document.querySelector("[data-blog-empty]");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selectedCategory = button.dataset.blogFilter;
+
+        if (!selectedCategory || button.disabled) return;
+
+        let visibleCount = 0;
+
+        articleCards.forEach((card) => {
+          const matches =
+            selectedCategory === "all" ||
+            card.dataset.category === selectedCategory;
+
+          card.hidden = !matches;
+
+          if (matches) visibleCount++;
+        });
+
+        /* 同步所有分类按钮的激活状态 */
+        filterButtons.forEach((item) => {
+          const isActive =
+            item.dataset.blogFilter === selectedCategory;
+
+          item.classList.toggle("is-active", isActive);
+          item.setAttribute("aria-pressed", String(isActive));
+        });
+
+        if (emptyMessage) {
+          emptyMessage.hidden = visibleCount > 0;
+        }
+
+        /* 从知识分类卡片选择分类后，滚动到文章列表 */
+        if (button.classList.contains("knowledge-category-card")) {
+          document
+            .querySelector("#latest-articles")
+            ?.scrollIntoView({
+              behavior: "smooth",
+              block: "start"
+            });
+        }
+      });
+    });
+  </script>
+
+  <!-- Collection Schema -->
   <script
     type="application/ld+json"
     set:html={JSON.stringify(collectionSchema)}
   />
 
+  <!-- Article List Schema -->
   <script
     type="application/ld+json"
     set:html={JSON.stringify(itemListSchema)}
   />
+
 </BaseLayout>

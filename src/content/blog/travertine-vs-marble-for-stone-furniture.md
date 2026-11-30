@@ -7,10 +7,10 @@ description: "Compare travertine and marble furniture in terms of appearance, du
 publishDate: "2026-09-28"
 
 category: "Stone Furniture"
-
+topic: "Stone Materials"
 featuredImage: "/images/blog/travertine-vs-marble-furniture.jpg"
 
-featured: true
+featured: false
 
 summary:
 

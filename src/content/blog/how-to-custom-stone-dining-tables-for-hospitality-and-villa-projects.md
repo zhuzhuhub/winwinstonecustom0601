@@ -1,52 +1,50 @@
 ---
-
 title: "How to Custom Stone Dining Tables for Hospitality and Villa Projects"
 description: "A practical guide for designers, wholesalers, hotel buyers and project contractors on how to source custom stone dining tables, including material selection, sizing, base design, tabletop thickness, finish, packing and project coordination."
 publishDate: "2026-07-05"
 updatedDate: "2026-07-05"
 category: "Stone Tables"
+topic: "Sourcing & Buying Guides"
+
 featuredImage: "/images/blog/hero/how-to-custom-stone-dining-tables-for-hospitality-and-villa-projects.jpg"
 
-summary:
+featured: true
 
-- "Learn how to choose the right marble, travertine or limestone for a custom stone dining table project."
-- "Understand tabletop sizing, thickness, base structure and weight considerations before production."
-- "Compare polished, honed and textured finishes for villas, restaurants and hospitality interiors."
-- "Use a project-based sourcing checklist to reduce mistakes when buying custom stone dining tables."
+summary:
+  - "Learn how to choose the right marble, travertine or limestone for a custom stone dining table project."
+  - "Understand tabletop sizing, thickness, base structure and weight considerations before production."
+  - "Compare polished, honed and textured finishes for villas, restaurants and hospitality interiors."
+  - "Use a project-based sourcing checklist to reduce mistakes when buying custom stone dining tables."
 
 tags:
-
-- custom stone dining table
-- marble dining table supplier
-- travertine dining table manufacturer
-- custom stone furniture
-- luxury stone dining table
-- hotel stone dining table
-- villa marble dining table
+  - "custom stone dining table"
+  - "marble dining table supplier"
+  - "travertine dining table manufacturer"
+  - "custom stone furniture"
+  - "luxury stone dining table"
+  - "hotel stone dining table"
+  - "villa marble dining table"
 
 faq:
+  - question: "What is the best stone for a custom dining table?"
+    answer: "It depends on the project style, usage conditions and budget. Marble is often chosen for dramatic veining and luxury appearance, travertine works well for warm natural interiors, and limestone is suitable for understated contemporary projects. The right choice should balance aesthetics, maintenance expectations and production feasibility."
 
-- question: "What is the best stone for a custom dining table?"
-  answer: "It depends on the project style, usage conditions and budget. Marble is often chosen for dramatic veining and luxury appearance, travertine works well for warm natural interiors, and limestone is suitable for understated contemporary projects. The right choice should balance aesthetics, maintenance expectations and production feasibility."
+  - question: "Are stone dining tables too heavy for residential or hospitality projects?"
+    answer: "Stone dining tables are significantly heavier than wood or metal tables, so the final weight should always be considered before production. Weight depends on the tabletop size, stone type, slab thickness, base material and structural design. Access routes, floor conditions and installation planning should be checked in advance."
 
-- question: "Are stone dining tables too heavy for residential or hospitality projects?"
-  answer: "Stone dining tables are significantly heavier than wood or metal tables, so the final weight should always be considered before production. Weight depends on the tabletop size, stone type, slab thickness, base material and structural design. Access routes, floor conditions and installation planning should be checked in advance."
+  - question: "Can I customize the size and base design of a stone dining table?"
+    answer: "Yes. Custom stone dining tables can usually be produced in different lengths, widths, tabletop edge profiles and base styles. However, the final design must still be reviewed for structural stability, transport practicality and production feasibility."
 
-- question: "Can I customize the size and base design of a stone dining table?"
-  answer: "Yes. Custom stone dining tables can usually be produced in different lengths, widths, tabletop edge profiles and base styles. However, the final design must still be reviewed for structural stability, transport practicality and production feasibility."
-
-- question: "Which finish is best for a stone dining tabletop?"
-  answer: "Polished surfaces create a more luxurious and reflective look, while honed finishes feel softer and more contemporary. Textured or leathered finishes may also be used in some projects, but the best finish depends on the design language, touch preference, maintenance expectations and how the table will be used."
+  - question: "Which finish is best for a stone dining tabletop?"
+    answer: "Polished surfaces create a more luxurious and reflective look, while honed finishes feel softer and more contemporary. Textured or leathered finishes may also be used in some projects, but the best finish depends on the design language, touch preference, maintenance expectations and how the table will be used."
 
 relatedResources:
-
-- title: How to Choose the Right Stone for a Custom Bathroom Sink
-  url: /blog/how-to-choose-the-right-stone-for-a-custom-bathroom-sink/
-- title: Marble Stone Bathtub Buying Guide for Luxury Villa and Hotel Projects
-  url: /blog/marble-stone-bathtub-buying-guide-for-luxury-villa-and-hotel-projects/
-- title: How to Custom a Stone Pedestal Sink for Hotel and Villa Projects
-  url: /blog/how-to-custom-a-stone-pedestal-sink-for-hotel-and-villa-projects/
-
+  - title: "How to Choose the Right Stone for a Custom Bathroom Sink"
+    url: "/blog/how-to-choose-the-right-stone-for-a-custom-bathroom-sink/"
+  - title: "Marble Stone Bathtub Buying Guide for Luxury Villa and Hotel Projects"
+    url: "/blog/marble-stone-bathtub-buying-guide-for-luxury-villa-and-hotel-projects/"
+  - title: "How to Custom a Stone Pedestal Sink for Hotel and Villa Projects"
+    url: "/blog/how-to-custom-a-stone-pedestal-sink-for-hotel-and-villa-projects/"
 ---
 
 
@@ -164,7 +162,7 @@ This helps the supplier judge whether the requested size is realistic for produc
 
 ## Step 4: Pay Attention to Tabletop Thickness, Weight and Structural Reinforcement
 
-For <a href="/contract/">
+For <a href="/oem-odm/">
 **custom stone dining tables**</a>, tabletop thickness is not only a visual design decision. It directly affects **table weight, transportation cost, installation difficulty, structural safety and long-term durability.**
 
 A thicker tabletop usually creates a stronger luxury appearance, especially for statement dining tables used in villas, hotels, restaurants and showroom spaces. However, once the tabletop size becomes large, weight control becomes one of the most important technical issues in the project.

@@ -5,7 +5,9 @@ description: "Learn how to clean, seal, maintain and protect natural stone surfa
 
 publishDate: "2026-11-18"
 
-category: "Natural Stone Care"
+category: "Stone Tables"
+
+topic: "Stone Care & Surface Finishes"
 
 featuredImage: /images/blog/hero/natural-stone-care-cleaning-maintenance.jpg
 

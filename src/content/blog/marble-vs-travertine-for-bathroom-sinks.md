@@ -7,9 +7,11 @@ publishDate: "2026-06-21"
 
 category: "Stone Sinks"
 
+topic: "Stone Materials"
+
 featuredImage: "/images/blog/custom-marble-bathroom-sink.jpg"
 
-featured: true
+featured: false
 
 summary:
 

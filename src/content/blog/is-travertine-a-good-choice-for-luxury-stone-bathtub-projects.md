@@ -5,7 +5,11 @@ description: "Learn when a travertine stone bathtub is a smart choice for villa,
 publishDate: "2026-07-06"
 updatedDate: "2026-07-06"
 category: "Stone Bathtubs"
+
+topic: "Products & Applications"
 featuredImage: "/images/blog/hero/travertine-stone-bathtub-guide-is-travertine-a-good-choice-for-luxury-bathroom-projects.jpg"
+
+featured: false
 
 summary:
 

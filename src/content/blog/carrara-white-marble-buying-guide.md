@@ -4,8 +4,10 @@ title: "Carrara White Marble Buying Guide: Types, Prices, Uses & Common Pitfalls
 description: "Learn how to choose Carrara white marble, compare Bianco Carrara, Statuario, Calacatta and Arabescato, understand price factors, evaluate finishes, and avoid common purchasing mistakes."
 
 publishDate: "2026-10-21"
-
+updatedDate: "2026-10-21"
 category: "Natural Stone Guide"
+
+topic: "Stone Materials"
 
 featuredImage: "/images/blog/hero/carrara-white-marble-buying-guide.jpg"
 

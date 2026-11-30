@@ -8,9 +8,11 @@ publishDate: 2026-06-20
 
 category: Stone Sinks
 
+topic: "Stone Materials"
+
 featuredImage: /images/blog/how-to-choose-the-Best-Custom-Stone-Bathroom-Sink.jpg
 
-featured: true
+featured: false
 
 
 summary:

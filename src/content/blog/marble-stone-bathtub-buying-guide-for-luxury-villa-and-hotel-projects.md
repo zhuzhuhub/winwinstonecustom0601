@@ -4,7 +4,10 @@ description: "A practical guide for architects, designers, hotel buyers and whol
 publishDate: "2026-07-05"
 updatedDate: "2026-07-05"
 category: "Stone Bathtubs"
+topic: "Sourcing & Buying Guides"
 featuredImage: "/images/blog/hero/marble-stone-bathtub-buying-guide-for-luxury-villa-and-hotel-projects.jpg"
+
+featured: false
 
 summary:
   - "Understand how to choose the right marble or natural stone for a custom bathtub project."
