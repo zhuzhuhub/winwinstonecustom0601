@@ -7,6 +7,9 @@ export default defineConfig({
   site: "https://www.winwinstonecustom.com",
 
   integrations: [
-    sitemap(),
+    sitemap({
+      filter: (page) =>
+        page !== "https://www.winwinstonecustom.com/contact-success/",
+    }),
   ],
 });
