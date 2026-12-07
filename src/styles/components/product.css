@@ -1268,3 +1268,149 @@
   }
 }
 
+/* ======================================
+PRODUCT CONTENT IMAGE + TEXT ROW
+====================================== */
+
+.product-prose .product-content-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  margin: 3.5rem 0;
+}
+
+.product-prose .product-content-image {
+  min-width: 0;
+}
+
+.product-prose .product-content-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 16px;
+}
+
+.product-prose .product-content-text {
+  min-width: 0;
+}
+
+.product-prose .product-content-text h3 {
+  max-width: none;
+  margin-top: 0;
+}
+
+.product-prose .product-content-text p {
+  max-width: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .product-prose .product-content-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* ======================================
+PRODUCT CONTENT IMAGE POSITION
+====================================== */
+
+/* 默认：左图右文 */
+.product-prose .product-content-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  margin: 3.5rem 0;
+}
+
+/* 图片 */
+.product-prose .product-content-image {
+  min-width: 0;
+}
+
+.product-prose .product-content-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 16px;
+}
+
+/* 文字 */
+.product-prose .product-content-text {
+  min-width: 0;
+}
+
+.product-prose .product-content-text h3 {
+  margin-top: 0;
+}
+
+.product-prose .product-content-text p {
+  max-width: none;
+}
+
+/* 反向布局：左文右图 */
+.product-prose .product-content-row--reverse
+.product-content-image {
+  order: 2;
+}
+
+.product-prose .product-content-row--reverse
+.product-content-text {
+  order: 1;
+}
+
+/* 手机端统一上下排列 */
+@media (max-width: 768px) {
+  .product-prose .product-content-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .product-prose .product-content-row--reverse
+  .product-content-image,
+  .product-prose .product-content-row--reverse
+  .product-content-text {
+    order: initial;
+  }
+}
+
+/* ======================================
+PRODUCT PROSE - FULL WIDTH LAYOUT
+====================================== */
+
+/* 正文整体占满产品内容容器 */
+.product-prose {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+/* 标题使用整栏宽度 */
+.product-prose h2,
+.product-prose h3 {
+  width: 100%;
+  max-width: none;
+}
+
+/* 段落使用整栏宽度 */
+.product-prose p {
+  width: 100%;
+  max-width: none;
+}
+
+/* 列表使用整栏宽度 */
+.product-prose ul,
+.product-prose ol {
+  width: 100%;
+  max-width: none;
+}
+
+/* 表格使用整栏宽度 */
+.product-prose table {
+  width: 100%;
+  max-width: none;
+}
