@@ -174,7 +174,7 @@ faqs:
       finishing and order quantity.
 
 
-seoTitle: "Pink Marble Reception Desk | Custom Stone Reception Counter Desk| Win-Win Stone"
+seoTitle: "Pink Marble Reception Desk | Custom Stone Reception Counter Desk | Win-Win Stone"
 
 seoDescription: >
   Custom pink marble reception desk with a sculptural, monolithic look, built
