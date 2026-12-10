@@ -16,6 +16,7 @@ const {
   description = "Custom stone furniture manufacturer",
   image = ogImageDefault.src,
   noindex = false,
+  ogType = "website"
 } = Astro.props;
 
 const site = "https://www.winwinstonecustom.com";
@@ -33,11 +34,13 @@ const logoUrl = `${site}${logo.src}`;
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Win-Win Stone",
+  "@id": `${site}/#organization`,
+  name: "WIN WIN STONE",
   url: site,
   logo: logoUrl,
-  description: "Custom stone furniture manufacturer specializing in marble, travertine, limestone, onyx and bespoke stone products.",
-  email: "info@winwinstonecustom.com",
+  description:
+    "Custom stone furniture manufacturer specializing in marble, travertine, limestone, onyx and bespoke stone products.",
+  email: "info@winwinstone.com",
   sameAs: [
     "https://www.youtube.com/@Winwinstone",
     "https://www.instagram.com/winwinstonenick",
@@ -45,14 +48,16 @@ const organizationSchema = {
   ]
 };
 
-
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Win-Win Stone",
+  name: "WIN WIN STONE",
   url: site,
   description: "Custom stone furniture manufacturer",
-  inLanguage: "en"
+  inLanguage: "en",
+  publisher: {
+    "@id": `${site}/#organization`
+  }
 };
 
 ---
@@ -101,7 +106,7 @@ const websiteSchema = {
 
     <meta 
      property="og:type" 
-     content="website"
+     content={ogType}
      />
 
     <meta
@@ -124,11 +129,7 @@ const websiteSchema = {
      content={ogImage}
    />
 
-    <meta
-     property="og:site_name"
-     content="Win-Win Stone"
-   />
-
+    <meta property="og:site_name" content="WIN WIN STONE" />
 
     <meta
      name="twitter:card"

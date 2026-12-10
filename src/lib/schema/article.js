@@ -1,3 +1,16 @@
+const SITE_URL = "https://www.winwinstonecustom.com";
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
+function toISOString(value) {
+  if (!value) return undefined;
+
+  const date = value instanceof Date ? value : new Date(value);
+
+  if (Number.isNaN(date.getTime())) return undefined;
+
+  return date.toISOString();
+}
+
 export function buildBlogPostingSchema({
   title,
   description,
@@ -5,49 +18,36 @@ export function buildBlogPostingSchema({
   url,
   publishDate,
   updatedDate,
-  authorName = "Win-Win Stone Team",
-  publisherName = "Win-Win Stone",
-  publisherLogo = "https://www.winwinstonecustom.com/logo.png",
+  authorName = "WIN WIN STONE Editorial Team",
+  publisherName = "WIN WIN STONE",
   category,
   keywords = [],
 }) {
+  const datePublished = toISOString(publishDate);
+  const dateModified = toISOString(updatedDate) ?? datePublished;
+
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-
     headline: title,
     description,
     image: image ? [image] : undefined,
-
+    datePublished,
+    dateModified,
+    author: {
+      "@type": "Organization",
+      name: authorName,
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": ORGANIZATION_ID,
+      name: publisherName,
+      url: SITE_URL,
+    },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": url,
     },
-
-    author: {
-      "@type": "Person",
-      name: authorName,
-    },
-
-    publisher: {
-      "@type": "Organization",
-      name: publisherName,
-      logo: {
-        "@type": "ImageObject",
-        url: publisherLogo,
-      },
-    },
-
-    datePublished: publishDate
-      ? new Date(publishDate).toISOString()
-      : undefined,
-
-    dateModified: updatedDate
-      ? new Date(updatedDate).toISOString()
-      : publishDate
-      ? new Date(publishDate).toISOString()
-      : undefined,
-
     articleSection: category || undefined,
     keywords: keywords.length ? keywords.join(", ") : undefined,
     url,
@@ -84,27 +84,20 @@ export function buildBreadcrumbSchema(items = []) {
   };
 }
 
-
-
-
-export function buildCollectionSchema({
-  name,
-  description,
-  url
-}) {
+export function buildCollectionSchema({ name, description, url }) {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name,
     description,
-    url
+    url,
   };
 }
 
 export function buildItemListSchema({
   category = "blog",
   items = [],
-  baseUrl = ""
+  baseUrl = "",
 }) {
   const cleanBaseUrl = String(baseUrl).replace(/\/$/, "");
 
@@ -130,8 +123,8 @@ export function buildItemListSchema({
         position: index + 1,
         url: `${cleanBaseUrl}/blog/${slug}/`,
         name: title,
-        image: imageUrl
+        image: imageUrl,
       };
-    })
+    }),
   };
 }

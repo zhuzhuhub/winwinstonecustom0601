@@ -1,14 +1,10 @@
 /* ===================================
 POST HERO
 =================================== */
-
-
 .post-header {
-
-  max-width: 850px;
-
+  width: calc(100% - 40px);
+  max-width: 1100px;
   margin: 20px auto 30px;
-
   text-align: left;
 }
 
@@ -62,10 +58,23 @@ POST HERO
 }
 
 .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
 
   color: #777;
+  font-size: 0.88rem;
+  line-height: 1.6;
 }
 
+.post-meta .meta-dot {
+  width: 4px;
+  height: 4px;
+  flex: 0 0 4px;
+  border-radius: 50%;
+  background: #aaa;
+}
 
 .post-content {
 
@@ -163,16 +172,15 @@ POST HERO
 }
 
 .featured-image {
-
-  width:100%;
-
-  aspect-ratio:18/5;
-
-  object-fit:cover;
-
-  border-radius:18px;
-
-  margin-top:20px;
+  display: block;
+  width: calc(100% - 40px);
+  max-width: 1100px;
+  aspect-ratio: 16 / 7;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 18px;
+  margin: 20px auto 0;
 }
 
 .post-content img:hover {
@@ -193,6 +201,31 @@ POST HERO
   .featured-image {
 
     max-height: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .post-header {
+    width: calc(100% - 32px);
+    margin: 16px auto 24px;
+  }
+
+  .post-header h1 {
+    font-size: clamp(1.8rem, 7vw, 2.3rem);
+    line-height: 1.15;
+  }
+
+  .post-meta {
+    gap: 6px 9px;
+    font-size: 0.8rem;
+  }
+
+  .featured-image {
+    width: calc(100% - 32px);
+    aspect-ratio: 4 / 3;
+    max-height: 360px;
+    margin-top: 16px;
+    border-radius: 12px;
   }
 }
 
@@ -254,10 +287,6 @@ POST HERO
     font-size: 0.92rem;
   }
 }
-
-
-
-
 
 /* =========================
    Marble Comparison Table

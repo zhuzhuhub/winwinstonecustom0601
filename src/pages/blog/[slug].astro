@@ -17,7 +17,6 @@ import RelatedResources from "../../components/blog/RelatedResources.astro";
 
 import { marked } from "marked";
 
-
 import {
   buildBlogPostingSchema,
   buildFAQSchema,
@@ -120,6 +119,24 @@ const articleHtml = marked.parse(articleBody, {
 });
 
 /* -------------------------
+   Reading time
+-------------------------- */
+
+const articleText = articleHtml
+  .replace(/<script[\s\S]*?<\/script>/gi, " ")
+  .replace(/<style[\s\S]*?<\/style>/gi, " ")
+  .replace(/<[^>]*>/g, " ")
+  .replace(/&nbsp;/gi, " ")
+  .replace(/&amp;/gi, "&")
+  .replace(/&lt;/gi, "<")
+  .replace(/&gt;/gi, ">");
+
+const wordCount =
+  articleText.match(/\b[\w]+(?:['’-][\w]+)*\b/g)?.length ?? 0;
+
+const readingTime = Math.max(1, Math.ceil(wordCount / 200));
+
+/* -------------------------
   FAQ
 -------------------------- */
 
@@ -210,7 +227,7 @@ const articleSchema = buildBlogPostingSchema({
   });
 </script>
 
-<BaseLayout title={title} description={description} image={featuredImageAbs} >
+<BaseLayout title={title} description={description} image={featuredImageAbs} ogType="article">
   <section class="blog-post">
     <div class="container">
 
@@ -228,17 +245,38 @@ const articleSchema = buildBlogPostingSchema({
         <span class="post-category">{category}</span>
         <h1>{title}</h1>
 
-        <p class="post-meta">
+        <div class="post-meta">
           <span>
-            {new Date(publishDate).toLocaleDateString("en-US", {
+            Published on {new Date(`${publishDate}T12:00:00`).toLocaleDateString("en-US", {
               year: "numeric",
               month: "long",
-               day: "numeric"
-           })}
-         </span>
-         <span class="meta-dot" aria-hidden="true"></span>
-         <span>8 Min Read</span>
-       </p>
+              day: "numeric",
+              timeZone: "UTC"
+             })}
+          </span>
+
+          {updatedDate && (
+            <>
+             <span class="meta-dot" aria-hidden="true"></span>
+             <span>
+              Updated on {new Date(`${updatedDate}T12:00:00`).toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+                timeZone: "UTC"
+              })}
+            </span>
+           </>
+          )}
+
+          <span class="meta-dot" aria-hidden="true"></span>
+
+          <span>{readingTime} min read</span>
+
+          <span class="meta-dot" aria-hidden="true"></span>
+
+          <span>By WIN WIN STONE Editorial Team</span>
+        </div>
       </header>
 
       <!-- Featured Image -->
